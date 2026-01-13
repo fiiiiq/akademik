@@ -1,0 +1,24 @@
+<?php
+require '../koneksi.php';
+
+if (isset($_POST['submit'])) {
+    $nim = $_POST['nim'];
+    $nama = $_POST['nama'];
+    $tanggal = $_POST['tanggal'];
+    $alamat = $_POST['alamat'];
+    $prodi = $_POST['prodi'];
+
+
+    $sql = "INSERT INTO mahasiswa(nim,nama_mhs,tgl_lahir,alamat,program_studi_id)
+            Values ('$nim','$nama','$tanggal','$alamat','$prodi')";
+    $query = $koneksi->query($sql);
+
+    if ($query) {
+        echo "<script>
+                alert('Berhasil menyimpan data');
+                window.location.href = '../index.php?p=data_mhs';
+              </script>";
+    } else {
+        echo "Gagal menyimpan data";
+    }
+}
