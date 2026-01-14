@@ -1,30 +1,22 @@
 <?php
-require('../koneksi.php');
+require '../koneksi.php';
 
-$tampil = $koneksi->query("SELECT * FROM pengguna");
-$no = 1;
-?>
-<table class="table">
-    <thead>
-        <tr>
-            <th>No</th>
-            <th>Nama Lengkap</th>
-            <th>Email</th>
-            <th>Aksi</th>
-        </tr>
-    </thead>
-    <tbody>
-        <?php while ($data = mysqli_fetch_assoc($tampil)) { ?>
-            <tr>
-                <td><?= $no++; ?></td>
-                <td><?= $data['nama_lengkap']; ?></td>
-                <td><?= $data['email']; ?></td>
-                <td>
-                    <a href="edit.php?id=<?= $data['id']; ?>" class="btn btn-sm btn-primary">Edit</a>
-                    <a href="hapus.php?id=<?= $data['id']; ?>" class="btn btn-sm btn-danger"
-                        onclick="return confirm('Yakin ingin menghapus user ini?');">Hapus</a>
-                </td>
-            </tr>
-        <?php } ?>
-    </tbody>
-</table>
+if (isset($_POST['submit'])) {
+    $nama_lengkap = $_POST['nama_lengkap'];
+    $email = $_POST['email'];
+    $password = md5($_POST['password']);
+
+
+    $sql = "INSERT INTO pengguna(nama_lengkap,email,password)
+            Values ('$nama_lengkap','$email','$password')";
+    $query = $koneksi->query($sql);
+
+    if ($query) {
+        echo "<script>
+                alert('Berhasil menyimpan data');
+                window.location.href = '../index.php?p=data_mhs';
+              </script>";
+    } else {
+        echo "Gagal menyimpan data";
+    }
+}

@@ -35,12 +35,6 @@ if (!$data) {
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Email</label>
-                <input type="email" class="form-control" name="email"
-                    value="<?= $data['email']; ?>" required>
-            </div>
-
-            <div class="mb-3">
                 <label class="form-label">Password Baru</label>
                 <input type="password" class="form-control" name="password">
                 <div class="form-text text-muted">
@@ -61,27 +55,23 @@ if (!$data) {
 
     if (isset($_POST['submit'])) {
         $nama = $_POST['nama_lengkap'];
-        $email_baru = $_POST['email'];
         $password = $_POST['password'];
 
         if (!empty($password)) {
             $pass = md5($password);
             $sql = "UPDATE pengguna SET 
                 nama_lengkap='$nama',
-                email='$email_baru',
                 password='$pass'
                 WHERE email='$email'";
         } else {
             $sql = "UPDATE pengguna SET 
                 nama_lengkap='$nama',
-                email='$email_baru'
                 WHERE email='$email'";
         }
 
         $query = $koneksi->query($sql);
 
         if ($query) {
-            $_SESSION['email'] = $email_baru;
             $_SESSION['nama'] = $nama;
 
             echo "<script>
